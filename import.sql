@@ -12,7 +12,7 @@ CREATE TABLE listings (
   neighborhood TEXT,
   property_type TEXT,
   accommodates INTEGER,
-  bathrooms INTEGER,
+  bathrooms REAL,
   bedrooms INTEGER,
   price TEXT,
   minimum_nights INTEGER,
@@ -24,8 +24,11 @@ INSERT INTO listings (id, url, name, body, host_name, host_since,
                       neighborhood, property_type, accommodates, bathrooms, bedrooms, 
                       price, minimum_nights, maximum_nights, available)
 SELECT id, listing_url, name, description, host_name, host_since,
-       neighbourhood_cleansed, property_type, accommodates, bathrooms, bedrooms,
-       price, minimum_nights, maximum_nights, has_availability
+       neighbourhood_cleansed, property_type, accommodates,
+       CAST(bathrooms_text AS REAL),
+       bedrooms,
+       price, minimum_nights, maximum_nights,
+       CASE WHEN has_availability = 't' THEN 1 ELSE 0 END
 FROM listings_data_raw;
 
 DROP TABLE listings_data_raw;
